@@ -29,3 +29,5 @@ Supply-Synth/
 ├── requirements.txt     # Python dependencies
 ├── .gitignore
 └── README.md
+
+# Getting 
