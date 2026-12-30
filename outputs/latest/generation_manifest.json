@@ -1,0 +1,39 @@
+{
+  "dataset_name": "SupplyShield Corporate Supply Chain Risk Analytics Dataset",
+  "version": "2.0.0",
+  "generation_timestamp_utc": "2026-12-30T09:46:24.515189+00:00",
+  "execution_duration_seconds": 269.0,
+  "records": 50000,
+  "columns": 77,
+  "seed": 42,
+  "validation_passed": true,
+  "rules_passed": "18/18",
+  "risk_band_distribution": {
+    "Moderate Risk": 30719,
+    "Low Risk": 15519,
+    "High Risk": 3749,
+    "Critical Risk": 13
+  },
+  "key_metrics": {
+    "total_po_value_usd": 46911485211.68,
+    "total_disruption_cost_usd": 2682920579.18,
+    "late_delivery_rate_pct": 28.87,
+    "disruption_rate_pct": 17.96,
+    "stockout_rate_pct": 15.75
+  },
+  "artifacts": {
+    "parquet": {
+      "path": "C:\\Users\\G Satya Suresh\\OneDrive\\Desktop\\IBM v2\\outputs\\latest\\supplyshield_dataset.parquet",
+      "size_mb": 4.71,
+      "sha256": "5ff5ffa0bf6bc4f0efb71916cc7276d42bd6cbc558a520fb10043596fd9d441f"
+    },
+    "excel": {
+      "path": "C:\\Users\\G Satya Suresh\\OneDrive\\Desktop\\IBM v2\\outputs\\latest\\supplyshield_workbook.xlsx",
+      "size_mb": 21.19,
+      "sha256": "c4fffbf9c9e61adf816d9af43a465df699a8ede1fdff40e7510a4e322ca0d36c"
+    },
+    "validation_report": {
+      "path": "C:\\Users\\G Satya Suresh\\OneDrive\\Desktop\\IBM v2\\outputs\\latest\\validation_report.txt"
+    }
+  }
+}

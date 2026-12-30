@@ -1,0 +1,38 @@
+================================================================================
+SUPPLYSHIELD AI v2 — DATA QUALITY & ML LEAKAGE AUDIT REPORT
+================================================================================
+Audit Timestamp (UTC) : 2026-12-30T09:42:24.999150+00:00
+Records Audited       : 50,000 rows x 77 columns
+Overall Verdict       : PASS (18/18 rules passed)
+--------------------------------------------------------------------------------
+[PASS] RULE-01 | Row & Column Schema          | 50,000 rows x 77 cols
+[PASS] RULE-02 | Record ID Uniqueness         | 50,000 unique IDs
+[PASS] RULE-03 | Shipment ID Uniqueness       | 50,000 unique IDs
+[PASS] RULE-04 | Referential ID Formats       | All 6 entity ID schemas verified
+[PASS] RULE-05 | Probability Bounds [0, 1]    | Disrupt [0.049, 0.948]
+[PASS] RULE-06 | Score Bounds [0, 100]        | 15 score columns verified
+[PASS] RULE-07 | Non-Negative Financials      | 16 numeric fields >= 0
+[PASS] RULE-08 | Quantity Hierarchy           | received <= shipped <= ordered
+[PASS] RULE-09 | Date Chronology              | 2021-12-29 to 2026-12-15
+[PASS] RULE-10 | Delay Days Precision         | Matches transit delta & calendar delta
+[PASS] RULE-11 | Outcome Flags Logic          | Late: 28.9%, Disrupt: 18.0%
+[PASS] RULE-12 | Risk Band Cutoffs            | 4 bands active
+[PASS] RULE-13 | Zero Duplicate Rows          | 0 exact duplicates
+[PASS] RULE-14 | Mandatory Completeness       | 0 missing values across 76 fields
+[PASS] RULE-15 | Taxonomy Enum Compliance     | 11 enum columns verified
+[PASS] RULE-16 | Numeric Sanity (No NaN/Inf)  | 48 numeric columns clean
+[PASS] RULE-17 | Business Formulas            | PO value & inventory cover reconciled
+[PASS] RULE-18 | Zero ML Target Leakage       | Max |r| = 0.3089 (threshold < 0.95)
+--------------------------------------------------------------------------------
+ML TARGET LEAKAGE AUDIT (Pre-Shipment Features vs. Targets):
+  • financial_risk_score                 | r(late)=+0.1867 | r(disrupt)=+0.1371 | CLEAN
+  • operational_risk_score               | r(late)=+0.2235 | r(disrupt)=+0.1670 | CLEAN
+  • logistics_risk_score                 | r(late)=+0.1917 | r(disrupt)=+0.2435 | CLEAN
+  • cyber_risk_score                     | r(late)=+0.1615 | r(disrupt)=+0.1229 | CLEAN
+  • geopolitical_risk_score              | r(late)=+0.0410 | r(disrupt)=+0.0636 | CLEAN
+  • environmental_risk_score             | r(late)=+0.1516 | r(disrupt)=+0.1360 | CLEAN
+  • concentration_risk_score             | r(late)=+0.0221 | r(disrupt)=+0.0213 | CLEAN
+  • composite_supplier_risk_score        | r(late)=+0.2354 | r(disrupt)=+0.2110 | CLEAN
+  • predicted_late_delivery_probability  | r(late)=+0.3089 | r(disrupt)=+0.2954 | CLEAN
+  • shipment_disruption_probability      | r(late)=+0.1971 | r(disrupt)=+0.2429 | CLEAN
+================================================================================

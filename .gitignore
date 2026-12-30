@@ -1,0 +1,20 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment secrets
+.env
+
+# IDE & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Generated outputs (uncomment if you don't want large generated Excel files in Git)
+# outputs/*.xlsx
